@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Pulse - Smart Cities & Communities</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet for real map -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <!-- Chart.js for real charts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="scrollToTop()">
+                <div class="logo-icon">
+                    <img src="images/UrbanPulseLogo.png" alt="Urban Pulse Logo" class="nav-logo-img">
+                </div>
+                <span>Urban Pulse</span>
+            </div>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link" data-scroll>Home</a></li>
+                <li><a href="#about" class="nav-link" data-scroll>About</a></li>
+                <li><a href="#founder" class="nav-link" data-scroll>Founder</a></li>
+                <li><a href="#problems" class="nav-link" data-scroll>Problems</a></li>
+                <li><a href="#solutions" class="nav-link" data-scroll>Solutions</a></li>
+                <li><a href="#dashboard" class="nav-link" data-scroll>Impact</a></li>
+                <li><a href="#contact" class="nav-link" data-scroll>Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="cta-btn" onclick="scrollToReport()">Report Issue</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Smarter Cities. Safer Communities.</h1>
+            <p class="hero-subtitle">Real-time urban monitoring and citizen reporting for sustainable city development</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToAbout()">Learn More</button>
+                <button class="btn btn-secondary" onclick="scrollToReport()">Report an Issue</button>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Urban Pulse</h2>
+                <p>Supporting UN Sustainable Development Goal 11</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>Transforming Urban Life</h3>
+                    <p>Urban Pulse is an intelligent city platform designed to address critical infrastructure challenges in rapidly growing cities like Mombasa, Kenya. By leveraging real-time monitoring, citizen engagement, and AI-powered analytics, we're creating smarter, safer, and more sustainable urban environments.</p>
+                    <p>Our mission aligns with UN SDG 11, which aims to make cities and human settlements inclusive, safe, resilient, and sustainable. We believe that technology and community participation are key to building better cities for everyone.</p>
+                    <div class="sdg-badge">
+                        <i class="fas fa-leaf"></i>
+                        <span>UN SDG 11 Champion</span>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1566438480900-0609be27a4be?w=600&q=80" alt="Mombasa city aerial view" class="about-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="image-placeholder" style="display:none">
+                        <i class="fas fa-city"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder" class="section founder-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet the Founder</h2>
+                <p>The person behind Urban Pulse</p>
+            </div>
+            <div class="founder-card">
+                <div class="founder-photo-wrap">
+                    <img src="images/muna.jpeg" alt="Muna Bwanadi — Founder & Lead Developer" class="founder-photo">
+                    <div class="founder-photo-ring"></div>
+                </div>
+                <div class="founder-info">
+                    <div class="founder-name-row">
+                        <h3 class="founder-name">Muna Bwanadi</h3>
+                        <span class="founder-title-badge">Founder &amp; Lead Developer</span>
+                    </div>
+                    <p class="founder-bio">Muna is a Mombasa-based technologist and urban resilience advocate who built Urban Pulse from the ground up — combining full-stack development, community-centered design, and a deep commitment to SDG 11. She designed and engineered the entire platform: from the real-time Leaflet.js flood maps and citizen reporting system to the smart analytics dashboard and community engagement tools.</p>
+                    <p class="founder-bio">Her work sits at the intersection of technology, social impact, and local knowledge — building solutions that are not just technically sound, but genuinely useful to the communities they serve.</p>
+                    <div class="founder-tags">
+                        <span class="founder-tag"><i class="fas fa-code"></i> Full-Stack Development</span>
+                        <span class="founder-tag"><i class="fas fa-map"></i> GIS & Flood Mapping</span>
+                        <span class="founder-tag"><i class="fas fa-users"></i> Community Engagement</span>
+                        <span class="founder-tag"><i class="fas fa-leaf"></i> UN SDG 11</span>
+                        <span class="founder-tag"><i class="fas fa-paint-brush"></i> UI/UX Design</span>
+                    </div>
+                    <div class="founder-socials">
+                        <a href="#" title="LinkedIn" class="founder-social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="GitHub" class="founder-social-btn"><i class="fab fa-github"></i></a>
+                        <a href="mailto:info@urbanpulse.co.ke" title="Email" class="founder-social-btn"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="section problems-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Urban Challenges We Address</h2>
+                <p>Critical infrastructure issues affecting modern cities</p>
+            </div>
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-water"></i></div>
+                    <h3>Urban Flooding</h3>
+                    <p>Increasing flood events damage infrastructure and disrupt community life, especially during heavy rainfall seasons.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Poor Drainage Systems</h3>
+                    <p>Inadequate drainage infrastructure leads to water accumulation and creates public health hazards in vulnerable areas.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-exclamation-circle"></i></div>
+                    <h3>Slow Emergency Response</h3>
+                    <p>Delayed reporting and communication slow down emergency response, increasing risk and impact during critical situations.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon"><i class="fas fa-home"></i></div>
+                    <h3>Unplanned Settlements</h3>
+                    <p>Informal settlements lack proper infrastructure planning, making them particularly vulnerable to environmental hazards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="section solutions-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Solutions</h2>
+                <p>Innovative technology for sustainable urban development</p>
+            </div>
+            <div class="solutions-grid">
+                <div class="solution-card clickable-card" onclick="navigateToSection('flood-monitoring')">
+                    <div class="solution-icon"><i class="fas fa-cloud-rain"></i></div>
+                    <h3>Flood Monitoring & Early Alerts</h3>
+                    <p>Identifies flood-prone areas and provides timely warnings to residents, enabling them to prepare and take preventive measures before disasters strike.</p>
+                    <div class="solution-badge">Real-time Alerts</div>
+                </div>
+                <div class="solution-card clickable-card" onclick="navigateToSection('citizen-reporting')">
+                    <div class="solution-icon"><i class="fas fa-map-pin"></i></div>
+                    <h3>Citizen Reporting</h3>
+                    <p>Allows people to report blocked drains, flooding, damaged roads, and other urban issues directly through the platform with location and photos.</p>
+                    <div class="solution-badge">Community-Driven</div>
+                </div>
+                <div class="solution-card clickable-card" onclick="navigateToSection('smart-dashboard-detail')">
+                    <div class="solution-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Smart Dashboard</h3>
+                    <p>Displays reports and trends to help authorities prioritize responses and make informed planning decisions based on real-time data.</p>
+                    <div class="solution-badge">Data Insights</div>
+                </div>
+                <div class="solution-card clickable-card" onclick="navigateToSection('urban-planning')">
+                    <div class="solution-icon"><i class="fas fa-map"></i></div>
+                    <h3>Data-Driven Urban Planning</h3>
+                    <p>Uses collected information to highlight high-risk areas and support better infrastructure development that protects vulnerable communities.</p>
+                    <div class="solution-badge">Smart Planning</div>
+                </div>
+                <div class="solution-card clickable-card" onclick="navigateToSection('community-engagement')">
+                    <div class="solution-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Community Engagement</h3>
+                    <p>Encourages residents to actively participate in keeping their neighborhoods safe and resilient through collaborative action and shared responsibility.</p>
+                    <div class="solution-badge">Participation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Carousel -->
+    <section class="carousel-section">
+        <div class="container">
+            <div class="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&q=80" alt="Modern urban infrastructure" class="slide-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="slide-image slide-fallback" style="display:none;background:linear-gradient(135deg,#667eea,#764ba2);align-items:center;justify-content:center;color:white;font-size:3rem"><i class="fas fa-city"></i></div>
+                        <p>Modern Urban Infrastructure</p>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1518674660708-0e2c0473e68e?w=1200&q=80" alt="Smart water management" class="slide-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="slide-image slide-fallback" style="display:none;background:linear-gradient(135deg,#f093fb,#f5576c);align-items:center;justify-content:center;color:white;font-size:3rem"><i class="fas fa-water"></i></div>
+                        <p>Smart Water Management</p>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80" alt="Community engagement" class="slide-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="slide-image slide-fallback" style="display:none;background:linear-gradient(135deg,#4facfe,#00f2fe);align-items:center;justify-content:center;color:white;font-size:3rem"><i class="fas fa-users"></i></div>
+                        <p>Community Engagement</p>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80" alt="Sustainable development" class="slide-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="slide-image slide-fallback" style="display:none;background:linear-gradient(135deg,#43e97b,#38f9d7);align-items:center;justify-content:center;color:white;font-size:3rem"><i class="fas fa-leaf"></i></div>
+                        <p>Sustainable Development</p>
+                    </div>
+                </div>
+                <button class="carousel-btn prev" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flood Monitoring Detail Section — REAL LEAFLET MAP -->
+    <section id="flood-monitoring" class="section flood-monitoring-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Flood Monitoring & Early Alerts</h2>
+                <p>Real-time monitoring of flood-prone areas in Mombasa</p>
+            </div>
+            <div class="flood-content">
+                <div class="flood-map">
+                    <div id="mombasa-map" style="width:100%;height:420px;border-radius:16px;z-index:1;"></div>
+                </div>
+                <div class="flood-stats">
+                    <h3>Real-Time Flood Alerts</h3>
+                    <div class="alert-item high">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h4>Nyali Beach Road</h4>
+                            <p>Water level rising — HIGH RISK warning issued at 2:45 PM</p>
+                        </div>
+                    </div>
+                    <div class="alert-item medium">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h4>Likoni Ferry Junction</h4>
+                            <p>Moderate flooding detected — MEDIUM RISK alert</p>
+                        </div>
+                    </div>
+                    <div class="alert-item low">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Mvita Old Town</h4>
+                            <p>Conditions stable — LOW RISK zone</p>
+                        </div>
+                    </div>
+                    <div class="alert-item medium">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h4>Changamwe Industrial Area</h4>
+                            <p>Drainage blockage reported — MEDIUM RISK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Dashboard Detail Section — REAL CHART.JS -->
+    <section id="smart-dashboard-detail" class="section dashboard-detail-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Smart Dashboard Analytics</h2>
+                <p>Comprehensive data analytics for urban authorities</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Active Alerts</h3>
+                    <div class="alert-badge" id="live-alerts">8</div>
+                    <p>Flood monitoring systems</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Response Time</h3>
+                    <div class="alert-badge">12 min</div>
+                    <p>Average emergency response</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>High-Risk Areas</h3>
+                    <div class="alert-badge" id="live-highrisk">23</div>
+                    <p>Zones requiring attention</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Reports Today</h3>
+                    <div class="alert-badge" id="live-reports-today">0</div>
+                    <p>Citizen submissions</p>
+                </div>
+            </div>
+            <div class="trends-section">
+                <h3>Flood Report Trend — 2024</h3>
+                <canvas id="trendChart" height="100"></canvas>
+            </div>
+
+            <!-- Recent Reports Table — pulls from localStorage -->
+            <div class="trends-section" style="margin-top:30px;">
+                <h3>Recent Submissions</h3>
+                <div id="reports-table-container">
+                    <p class="no-reports-msg" id="no-reports-msg">No reports submitted yet. <a href="#report" onclick="scrollToReport()">Be the first to report an issue.</a></p>
+                    <table class="reports-table" id="reports-table" style="display:none;">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Priority</th>
+                                <th>Submitted</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urban Planning Section -->
+    <section id="urban-planning" class="section urban-planning-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Data-Driven Urban Planning</h2>
+                <p>Strategic infrastructure development based on real data</p>
+            </div>
+            <div class="planning-grid">
+                <div class="planning-card">
+                    <div class="planning-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>Infrastructure Projects</h3>
+                    <p>12 drainage improvement projects identified in high-risk areas</p>
+                    <button class="mini-btn" onclick="openModal('projects-modal')">View Projects</button>
+                </div>
+                <div class="planning-card">
+                    <div class="planning-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Resource Allocation</h3>
+                    <p>Optimize fund distribution based on community needs and data insights</p>
+                    <button class="mini-btn" onclick="openModal('budget-modal')">View Budget</button>
+                </div>
+                <div class="planning-card">
+                    <div class="planning-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Connected Systems</h3>
+                    <p>156 monitoring points across Mombasa collecting real-time data</p>
+                    <button class="mini-btn" onclick="openModal('network-modal')">View Network</button>
+                </div>
+                <div class="planning-card">
+                    <div class="planning-icon"><i class="fas fa-book"></i></div>
+                    <h3>Research & Reports</h3>
+                    <p>Evidence-based reports to support strategic city development</p>
+                    <button class="mini-btn" onclick="downloadReport()">Download Report</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals for planning cards -->
+    <div id="projects-modal" class="modal-overlay" onclick="closeModalOutside(event,'projects-modal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('projects-modal')"><i class="fas fa-times"></i></button>
+            <h3>Active Infrastructure Projects</h3>
+            <ul class="modal-list">
+                <li><i class="fas fa-tools"></i> Nyali Beach Rd drainage upgrade — <span class="status-badge in-progress">In Progress</span></li>
+                <li><i class="fas fa-tools"></i> Likoni Ferry junction culvert — <span class="status-badge planned">Planned</span></li>
+                <li><i class="fas fa-tools"></i> Changamwe stormwater channel — <span class="status-badge complete">Complete</span></li>
+                <li><i class="fas fa-tools"></i> Mvita Old Town pipe replacement — <span class="status-badge in-progress">In Progress</span></li>
+                <li><i class="fas fa-tools"></i> Bamburi road resurfacing — <span class="status-badge planned">Planned</span></li>
+                <li><i class="fas fa-tools"></i> Kisauni estate drainage network — <span class="status-badge planned">Planned</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="budget-modal" class="modal-overlay" onclick="closeModalOutside(event,'budget-modal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('budget-modal')"><i class="fas fa-times"></i></button>
+            <h3>2024 Resource Allocation</h3>
+            <canvas id="budgetChart" height="180"></canvas>
+        </div>
+    </div>
+
+    <div id="network-modal" class="modal-overlay" onclick="closeModalOutside(event,'network-modal')">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal('network-modal')"><i class="fas fa-times"></i></button>
+            <h3>Monitoring Network — Mombasa</h3>
+            <div id="network-map" style="width:100%;height:320px;border-radius:12px;"></div>
+        </div>
+    </div>
+
+    <!-- Community Engagement Section -->
+    <section id="community-engagement" class="section community-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Community Engagement</h2>
+                <p>Building resilient neighborhoods through participation</p>
+            </div>
+            <div class="community-grid">
+                <div class="community-card">
+                    <div class="community-icon"><i class="fas fa-users"></i></div>
+                    <h3>Active Volunteers</h3>
+                    <p><strong>2,450+</strong> community members actively participating</p>
+                </div>
+                <div class="community-card">
+                    <div class="community-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3>Issues Resolved</h3>
+                    <p><strong>1,847</strong> problems reported and addressed</p>
+                </div>
+                <div class="community-card">
+                    <div class="community-icon"><i class="fas fa-star"></i></div>
+                    <h3>Neighborhood Rating</h3>
+                    <p><strong>4.7/5</strong> average satisfaction score</p>
+                </div>
+                <div class="community-card">
+                    <div class="community-icon"><i class="fas fa-award"></i></div>
+                    <h3>Top Contributors</h3>
+                    <p><strong>156</strong> active neighborhood champions</p>
+                </div>
+            </div>
+            <div class="community-features">
+                <h3>Ways to Engage</h3>
+                <div class="feature-list">
+                    <div class="feature-item clickable-engage" onclick="openModal('modal-forums')">
+                        <i class="fas fa-comments"></i>
+                        <div>
+                            <h4>Discussion Forums</h4>
+                            <p>Join neighborhood discussions and share ideas</p>
+                        </div>
+                        <i class="fas fa-chevron-right engage-arrow"></i>
+                    </div>
+                    <div class="feature-item clickable-engage" onclick="openModal('modal-events')">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <h4>Community Events</h4>
+                            <p>Attend monthly cleanup and awareness campaigns</p>
+                        </div>
+                        <i class="fas fa-chevron-right engage-arrow"></i>
+                    </div>
+                    <div class="feature-item clickable-engage" onclick="openModal('modal-training')">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Training Programs</h4>
+                            <p>Learn urban resilience and disaster preparedness</p>
+                        </div>
+                        <i class="fas fa-chevron-right engage-arrow"></i>
+                    </div>
+                    <div class="feature-item clickable-engage" onclick="openModal('modal-support')">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Support Network</h4>
+                            <p>Connect with neighbors and build community bonds</p>
+                        </div>
+                        <i class="fas fa-chevron-right engage-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Stats Section -->
+    <section id="dashboard" class="section dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Platform Impact</h2>
+                <p>Real-time statistics and community engagement metrics</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3 class="stat-number" data-target="2847">0</h3>
+                    <p>Flood Reports Received</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3 class="stat-number" data-target="156">0</h3>
+                    <p>Areas Monitored</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="stat-number" data-target="14829">0</h3>
+                    <p>Citizens Participating</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="stat-number" data-target="87">0</h3>
+                    <p>% Response Improvement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citizen Reporting Detail Section -->
+    <section id="citizen-reporting" class="section citizen-reporting-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Citizen Reporting Platform</h2>
+                <p>Empower communities through direct issue reporting</p>
+            </div>
+            <div class="reporting-content">
+                <div class="reporting-info">
+                    <h3>Report Infrastructure Issues Directly</h3>
+                    <p>Our citizen reporting platform enables residents to document and report real-time issues affecting their neighborhoods. From blocked drainage systems to flooding and damaged infrastructure, every report contributes to creating safer, more resilient communities.</p>
+                    <div class="reporting-features">
+                        <div class="feature-card clickable-feature" onclick="openModal('modal-location')">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>Location-Based Reporting</h4>
+                            <p>Pinpoint exact locations with GPS or manual address entry</p>
+                            <span class="feature-cta">Learn more <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                        <div class="feature-card clickable-feature" onclick="openModal('modal-photo')">
+                            <i class="fas fa-camera"></i>
+                            <h4>Photo Documentation</h4>
+                            <p>Attach photos to provide visual evidence of infrastructure problems</p>
+                            <span class="feature-cta">Learn more <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                        <div class="feature-card clickable-feature" onclick="openModal('modal-confirmation')">
+                            <i class="fas fa-bell"></i>
+                            <h4>Instant Confirmation</h4>
+                            <p>Receive immediate confirmation when your report is submitted</p>
+                            <span class="feature-cta">Learn more <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                        <div class="feature-card clickable-feature" onclick="openModal('modal-impact')">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Impact Tracking</h4>
+                            <p>See how your reports contribute to community improvements</p>
+                            <span class="feature-cta">Learn more <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-reports">
+                    <h3>Recent Community Reports</h3>
+                    <div class="reports-list" id="live-reports-feed">
+                        <div class="report-item">
+                            <div class="report-status high">HIGH PRIORITY</div>
+                            <h4>Flooded Main Street (Nyali)</h4>
+                            <p>Drainage blockage causing severe flooding during heavy rain</p>
+                            <span class="report-date">Reported 2 hours ago</span>
+                        </div>
+                        <div class="report-item">
+                            <div class="report-status medium">MEDIUM PRIORITY</div>
+                            <h4>Pothole on Likoni Road</h4>
+                            <p>Large pothole creating safety hazard for vehicles</p>
+                            <span class="report-date">Reported 5 hours ago</span>
+                        </div>
+                        <div class="report-item">
+                            <div class="report-status low">LOW PRIORITY</div>
+                            <h4>Street Sign Missing (Mvita)</h4>
+                            <p>Directional sign damaged and needs replacement</p>
+                            <span class="report-date">Reported 1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Issue Section — FULLY FUNCTIONAL -->
+    <section id="report" class="section report-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Report an Issue</h2>
+                <p>Help us build safer cities by reporting infrastructure problems</p>
+            </div>
+            <form class="report-form" id="reportForm" novalidate>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                        <span class="field-error" id="name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        <span class="field-error" id="email-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Location <span class="required">*</span></label>
+                        <div class="location-input-wrap">
+                            <input type="text" id="location" name="location" required placeholder="Area or street name">
+                            <button type="button" class="gps-btn" id="gpsBtn" onclick="detectLocation()" title="Use my GPS location">
+                                <i class="fas fa-crosshairs"></i>
+                                <span id="gps-label">Detect</span>
+                            </button>
+                        </div>
+                        <span class="field-error" id="location-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Issue Category <span class="required">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="flooding">Urban Flooding</option>
+                            <option value="drainage">Drainage Issues</option>
+                            <option value="emergency">Emergency Response</option>
+                            <option value="road">Road Damage</option>
+                            <option value="other">Other Infrastructure</option>
+                        </select>
+                        <span class="field-error" id="category-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority Level</label>
+                        <select id="priority" name="priority">
+                            <option value="low">Low — Minor inconvenience</option>
+                            <option value="medium" selected>Medium — Affects daily life</option>
+                            <option value="high">High — Safety risk</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description" name="description" required placeholder="Please describe the issue in detail — what you see, when it started, how it's affecting the community..." rows="5"></textarea>
+                    <span class="field-error" id="description-error"></span>
+                </div>
+
+                <!-- PHOTO UPLOAD — fully functional -->
+                <div class="form-group">
+                    <label>Photo Documentation <span class="optional">(optional)</span></label>
+                    <div class="photo-upload-zone" id="photoUploadZone" onclick="document.getElementById('photoInput').click()">
+                        <i class="fas fa-camera"></i>
+                        <p>Click to add photos or drag &amp; drop</p>
+                        <span>JPG, PNG, WEBP — up to 5 photos, 5MB each</span>
+                    </div>
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handlePhotoSelect(event)">
+                    <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Report
+                </button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <h3>Report Submitted Successfully!</h3>
+                <p>Thank you, <span id="submitter-name"></span>. Your report has been saved and our team will review it shortly.</p>
+                <button class="btn btn-primary" onclick="resetForm()" style="margin-top:20px">Submit Another Report</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Urban Pulse</h3>
+                    <p>Building smarter, safer, and more sustainable cities through technology and community engagement.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener" title="Twitter / X"><i class="fab fa-twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about" data-scroll>About Us</a></li>
+                        <li><a href="#solutions" data-scroll>Solutions</a></li>
+                        <li><a href="#dashboard" data-scroll>Dashboard</a></li>
+                        <li><a href="#report" data-scroll>Report Issue</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Mombasa, Kenya</p>
+                    <p><a href="mailto:info@urbanpulse.co.ke" style="color:inherit;text-decoration:none;"><i class="fas fa-envelope"></i> info@urbanpulse.co.ke</a></p>
+                    <p><a href="tel:+254701234567" style="color:inherit;text-decoration:none;"><i class="fas fa-phone"></i> +254 701 234 567</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>UN SDG 11</h4>
+                    <p>Committed to making cities and human settlements inclusive, safe, resilient, and sustainable.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Urban Pulse. All rights reserved.</p>
+                <p>Supporting UN Sustainable Development Goal 11: Sustainable Cities and Communities</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FEATURE CARD MODALS ===== -->
+
+    <!-- Location-Based Reporting -->
+    <div id="modal-location" class="modal-overlay" onclick="closeModalOutside(event,'modal-location')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-location')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#667eea"><i class="fas fa-map-marker-alt"></i></div>
+            <h3>Location-Based Reporting</h3>
+            <p class="modal-intro">Every report you submit is tied to a precise location, making it easier for authorities to respond quickly and accurately.</p>
+            <div class="modal-steps">
+                <div class="modal-step">
+                    <div class="step-num">1</div>
+                    <div>
+                        <h4>Tap "Detect My Location"</h4>
+                        <p>Your device's GPS pinpoints you to within a few metres and auto-fills the address field — no typing needed.</p>
+                    </div>
+                </div>
+                <div class="modal-step">
+                    <div class="step-num">2</div>
+                    <div>
+                        <h4>Or type an address manually</h4>
+                        <p>If GPS isn't available, enter a street name, landmark, or area — even a description like "near Nyali Bridge" works.</p>
+                    </div>
+                </div>
+                <div class="modal-step">
+                    <div class="step-num">3</div>
+                    <div>
+                        <h4>Location is pinned on the map</h4>
+                        <p>Your report appears on the Urban Pulse flood map as a live marker, visible to response teams and other citizens.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-location'); scrollToReport()">
+                <i class="fas fa-map-pin"></i> Report an Issue Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Photo Documentation -->
+    <div id="modal-photo" class="modal-overlay" onclick="closeModalOutside(event,'modal-photo')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-photo')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#f59e0b"><i class="fas fa-camera"></i></div>
+            <h3>Photo Documentation</h3>
+            <p class="modal-intro">A photo is worth a thousand words — and it can fast-track your report from "pending" to "in response" in minutes.</p>
+            <div class="modal-info-grid">
+                <div class="modal-info-card">
+                    <i class="fas fa-upload" style="color:#667eea"></i>
+                    <h4>Up to 5 photos</h4>
+                    <p>Attach multiple angles of the same issue for a complete picture.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-file-image" style="color:#10b981"></i>
+                    <h4>JPG, PNG, WEBP</h4>
+                    <p>Taken on your phone or downloaded — all common formats supported, up to 5MB each.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-eye" style="color:#f59e0b"></i>
+                    <h4>Reviewed by authorities</h4>
+                    <p>Photos go directly to the response team dashboard for immediate assessment.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-shield-alt" style="color:#8b5cf6"></i>
+                    <h4>Privacy protected</h4>
+                    <p>Only platform administrators and authorised responders can view submitted photos.</p>
+                </div>
+            </div>
+            <div class="modal-tip">
+                <i class="fas fa-lightbulb"></i>
+                <p><strong>Tip:</strong> Take your photo in landscape mode, step back to show context, and make sure the issue is clearly visible. Blurry or dark photos slow down the response process.</p>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-photo'); scrollToReport()">
+                <i class="fas fa-camera"></i> Start a Report with Photos
+            </button>
+        </div>
+    </div>
+
+    <!-- Instant Confirmation -->
+    <div id="modal-confirmation" class="modal-overlay" onclick="closeModalOutside(event,'modal-confirmation')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-confirmation')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#10b981"><i class="fas fa-bell"></i></div>
+            <h3>Instant Confirmation</h3>
+            <p class="modal-intro">The moment you hit "Submit Report", you'll know it landed. No wondering if it went through.</p>
+            <div class="modal-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background:#667eea"></div>
+                    <div>
+                        <h4>Report submitted</h4>
+                        <p>On-screen confirmation appears immediately with your report ID and a summary of what was sent.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background:#f59e0b"></div>
+                    <div>
+                        <h4>Report saved to the system</h4>
+                        <p>Your issue is stored in the Urban Pulse database and assigned a priority level within minutes.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background:#10b981"></div>
+                    <div>
+                        <h4>Visible on the community feed</h4>
+                        <p>Your report appears in the "Recent Community Reports" section so other residents can see it too.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot" style="background:#8b5cf6"></div>
+                    <div>
+                        <h4>Response team notified</h4>
+                        <p>High-priority reports are escalated to Mombasa County response teams for immediate action.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-confirmation'); scrollToReport()">
+                <i class="fas fa-paper-plane"></i> Submit Your First Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Impact Tracking -->
+    <div id="modal-impact" class="modal-overlay" onclick="closeModalOutside(event,'modal-impact')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-impact')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#8b5cf6"><i class="fas fa-chart-line"></i></div>
+            <h3>Impact Tracking</h3>
+            <p class="modal-intro">Your report doesn't disappear into a black box — you can see the real-world difference it makes.</p>
+            <div class="modal-stats-row">
+                <div class="modal-stat">
+                    <span class="modal-stat-num">1,847</span>
+                    <span class="modal-stat-label">Issues resolved from reports</span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-num">87%</span>
+                    <span class="modal-stat-label">Improvement in response time</span>
+                </div>
+                <div class="modal-stat">
+                    <span class="modal-stat-num">12 min</span>
+                    <span class="modal-stat-label">Average authority response</span>
+                </div>
+            </div>
+            <div class="modal-steps">
+                <div class="modal-step">
+                    <div class="step-num" style="background:#8b5cf6">📍</div>
+                    <div>
+                        <h4>Your report gets triaged</h4>
+                        <p>Priority level is assigned based on category, location, and community votes within 30 minutes.</p>
+                    </div>
+                </div>
+                <div class="modal-step">
+                    <div class="step-num" style="background:#8b5cf6">🔧</div>
+                    <div>
+                        <h4>Response team dispatched</h4>
+                        <p>High-priority issues trigger automatic escalation to Mombasa County field teams.</p>
+                    </div>
+                </div>
+                <div class="modal-step">
+                    <div class="step-num" style="background:#8b5cf6">✅</div>
+                    <div>
+                        <h4>Marked resolved on the map</h4>
+                        <p>Once fixed, your issue closes on the platform and counts toward the community's impact score.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-impact'); navigateToSection('smart-dashboard-detail')">
+                <i class="fas fa-chart-bar"></i> View the Live Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== WAYS TO ENGAGE MODALS ===== -->
+
+    <!-- Discussion Forums -->
+    <div id="modal-forums" class="modal-overlay" onclick="closeModalOutside(event,'modal-forums')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-forums')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#667eea"><i class="fas fa-comments"></i></div>
+            <h3>Discussion Forums</h3>
+            <p class="modal-intro">The Urban Pulse forum is where Mombasa residents talk about what's happening in their neighbourhoods — and figure out what to do about it.</p>
+            <div class="modal-info-grid">
+                <div class="modal-info-card">
+                    <i class="fas fa-map" style="color:#667eea"></i>
+                    <h4>Neighbourhood threads</h4>
+                    <p>Dedicated boards for Nyali, Likoni, Mvita, Changamwe, Bamburi, and Kisauni.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-water" style="color:#3b82f6"></i>
+                    <h4>Flood watch alerts</h4>
+                    <p>Community members post real-time observations during heavy rain events.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-lightbulb" style="color:#f59e0b"></i>
+                    <h4>Ideas & solutions</h4>
+                    <p>Propose drainage fixes, green infrastructure, or policy changes — and vote on others' ideas.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-user-tie" style="color:#10b981"></i>
+                    <h4>Authority Q&A</h4>
+                    <p>County officials hold monthly open sessions in the forum to answer questions directly.</p>
+                </div>
+            </div>
+            <div class="modal-tip">
+                <i class="fas fa-info-circle"></i>
+                <p>Forums are launching soon. Sign up below to be notified when your neighbourhood board goes live.</p>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-forums'); scrollToReport()">
+                <i class="fas fa-user-plus"></i> Join the Community
+            </button>
+        </div>
+    </div>
+
+    <!-- Community Events -->
+    <div id="modal-events" class="modal-overlay" onclick="closeModalOutside(event,'modal-events')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-events')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#f59e0b"><i class="fas fa-calendar-alt"></i></div>
+            <h3>Community Events</h3>
+            <p class="modal-intro">Every month, Urban Pulse organises ground-level events that turn platform data into real community action.</p>
+            <div class="modal-events-list">
+                <div class="modal-event-item">
+                    <div class="event-date-badge">
+                        <span class="event-month">JUL</span>
+                        <span class="event-day">12</span>
+                    </div>
+                    <div>
+                        <h4>Nyali Drainage Cleanup Drive</h4>
+                        <p>Volunteer clearance of identified blockage points along the Beach Road corridor. Tools provided.</p>
+                        <span class="event-meta"><i class="fas fa-users"></i> 48 attending &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Nyali Beach Road</span>
+                    </div>
+                </div>
+                <div class="modal-event-item">
+                    <div class="event-date-badge">
+                        <span class="event-month">JUL</span>
+                        <span class="event-day">19</span>
+                    </div>
+                    <div>
+                        <h4>Flood Risk Awareness Walk — Likoni</h4>
+                        <p>A guided community walk mapping vulnerable zones in the Likoni Ferry area with Urban Pulse field officers.</p>
+                        <span class="event-meta"><i class="fas fa-users"></i> 31 attending &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Likoni Ferry Terminal</span>
+                    </div>
+                </div>
+                <div class="modal-event-item">
+                    <div class="event-date-badge">
+                        <span class="event-month">AUG</span>
+                        <span class="event-day">3</span>
+                    </div>
+                    <div>
+                        <h4>County Town Hall — SDG 11 Progress</h4>
+                        <p>Open forum with Mombasa County officials presenting infrastructure project updates and timelines.</p>
+                        <span class="event-meta"><i class="fas fa-users"></i> 120 attending &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Mvita Community Hall</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-events'); scrollToReport()">
+                <i class="fas fa-calendar-check"></i> Register Your Interest
+            </button>
+        </div>
+    </div>
+
+    <!-- Training Programs -->
+    <div id="modal-training" class="modal-overlay" onclick="closeModalOutside(event,'modal-training')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-training')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#10b981"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Training Programs</h3>
+            <p class="modal-intro">Free, practical training designed for Mombasa residents — no technical background needed.</p>
+            <div class="modal-courses">
+                <div class="modal-course-card">
+                    <div class="course-badge beginner">Beginner</div>
+                    <h4>How to Use Urban Pulse</h4>
+                    <p>A 45-minute walkthrough of reporting, the map, and tracking your submissions. Available in Swahili and English.</p>
+                    <span class="course-meta"><i class="fas fa-clock"></i> 45 min &nbsp;·&nbsp; <i class="fas fa-globe"></i> Online</span>
+                </div>
+                <div class="modal-course-card">
+                    <div class="course-badge intermediate">Intermediate</div>
+                    <h4>Flood Preparedness for Households</h4>
+                    <p>Learn to identify risk signs, build a go-bag, and create a family evacuation plan before the long rains arrive.</p>
+                    <span class="course-meta"><i class="fas fa-clock"></i> 2 hours &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> In-person, Mombasa</span>
+                </div>
+                <div class="modal-course-card">
+                    <div class="course-badge advanced">Advanced</div>
+                    <h4>Community Flood Champion Training</h4>
+                    <p>Become a certified neighbourhood first-responder. Covers early warning systems, basic rescue, and coordinating with authorities.</p>
+                    <span class="course-meta"><i class="fas fa-clock"></i> 2 days &nbsp;·&nbsp; <i class="fas fa-map-marker-alt"></i> Mombasa Training Centre</span>
+                </div>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-training'); scrollToReport()">
+                <i class="fas fa-graduation-cap"></i> Register for a Course
+            </button>
+        </div>
+    </div>
+
+    <!-- Support Network -->
+    <div id="modal-support" class="modal-overlay" onclick="closeModalOutside(event,'modal-support')">
+        <div class="modal-box modal-wide">
+            <button class="modal-close" onclick="closeModal('modal-support')"><i class="fas fa-times"></i></button>
+            <div class="modal-icon-header" style="color:#ef4444"><i class="fas fa-heart"></i></div>
+            <h3>Support Network</h3>
+            <p class="modal-intro">Disasters affect entire neighbourhoods — the Support Network connects people who need help with neighbours who can give it.</p>
+            <div class="modal-info-grid">
+                <div class="modal-info-card">
+                    <i class="fas fa-hands-helping" style="color:#ef4444"></i>
+                    <h4>Mutual aid matching</h4>
+                    <p>After a flood event, get matched with neighbours offering supplies, transport, or temporary shelter.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-phone-alt" style="color:#667eea"></i>
+                    <h4>24/7 helpline</h4>
+                    <p>Call or WhatsApp our community helpline during emergencies for guidance and resource referrals.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-child" style="color:#f59e0b"></i>
+                    <h4>Vulnerable household register</h4>
+                    <p>Register elderly, disabled, or at-risk family members so response teams know to prioritise your address.</p>
+                </div>
+                <div class="modal-info-card">
+                    <i class="fas fa-people-carry" style="color:#10b981"></i>
+                    <h4>Volunteer responders</h4>
+                    <p>156 trained neighbourhood champions are on standby to assist during flood events in your area.</p>
+                </div>
+            </div>
+            <div class="modal-tip">
+                <i class="fas fa-phone"></i>
+                <p><strong>Emergency?</strong> Call Kenya Red Cross on <strong>1199</strong> or Mombasa County Disaster Management on <strong>+254 41 222 0000</strong>.</p>
+            </div>
+            <button class="btn btn-primary modal-cta" onclick="closeModal('modal-support'); scrollToReport()">
+                <i class="fas fa-user-plus"></i> Join the Support Network
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
